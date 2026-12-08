@@ -30,4 +30,5 @@ jobs:
           # source first (the guard runs the command inside each worktree), so the install
           # only supplies dependencies, at every revision.
           collect-setup: python -m pip install -e '.[dev]'
-          collect-command: PYTHONPATH="$PWD/src" python -m pytest --collect-only -q -p no:cacheprovider
+          # No -q here: pyproject's addopts already has one, and -qq prints counts, not IDs.
+          collect-command: PYTHONPATH="$PWD/src" python -m pytest --collect-only -p no:cacheprovider
